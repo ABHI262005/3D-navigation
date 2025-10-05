@@ -1,0 +1,88 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Full screen background */
+body {
+  font-family: "Century Gothic", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Animated gradient background */
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(-45deg, #78FED6, #1E1E1E, #FF6EC7, #1E1E1E);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  z-index: -1;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* Stage container with perspective */
+.stage {
+  perspective: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Menu item container */
+.menu-item {
+  width: 220px;
+  height: 60px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  cursor: pointer;
+}
+
+/* Menu text with hexagon-like shape */
+.menu-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 28px;
+  letter-spacing: 3px;
+  color: #000;
+  background: rgba(120, 254, 214, 0.8);
+  border-radius: 15px;
+  clip-path: polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3), 0 0 15px rgba(120,254,214,0.7);
+  transition: transform 0.5s ease, box-shadow 0.5s ease, background 0.3s;
+}
+
+/* Odd/even 3D tilt */
+.menu-item:nth-child(odd) .menu-text {
+  transform: rotateY(25deg);
+}
+
+.menu-item:nth-child(even) .menu-text {
+  transform: rotateY(-25deg);
+}
+
+/* Hover effects */
+.menu-item:hover .menu-text {
+  transform: rotateY(0deg) translateZ(30px);
+  background: #fff;
+  color: #000;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(120,254,214,0.8);
+}
